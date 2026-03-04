@@ -37,7 +37,10 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [sharing, setSharing] = useState(false);
+  const [sharingMessageId, setSharingMessageId] = useState<string | null>(null);
+  const [currentShareMessage, setCurrentShareMessage] = useState<Message | null>(null);
   const viewShotRef = useRef<any>(null);
+  const messageViewShotRef = useRef<any>(null);
 
   const shareLink = `${APP_URL}/send/${user?.unique_link}`;
 
@@ -76,19 +79,15 @@ export default function HomeScreen() {
     setSharing(true);
     
     try {
-      // Demander permission pour la galerie
       const { status } = await MediaLibrary.requestPermissionsAsync();
       
       if (viewShotRef.current) {
-        // Capturer l'image
         const uri = await viewShotRef.current.capture();
         
         if (Platform.OS === 'android') {
-          // Android: Sauvegarder dans la galerie puis partager
           const asset = await MediaLibrary.createAssetAsync(uri);
           await MediaLibrary.createAlbumAsync('AvousSansFiltre', asset, false);
           
-          // Partager avec le lien en caption
           await Share.share({
             message: `Envoie-moi un message anonyme ! 🎭\n\n${shareLink}`,
             title: 'AvousSansFiltre',
@@ -97,20 +96,11 @@ export default function HomeScreen() {
           Alert.alert(
             'Image sauvegardée!',
             `L'image a été sauvegardée dans votre galerie. Partagez-la en story avec le lien copié:\n\n${shareLink}`,
-            [
-              {
-                text: 'OK',
-                onPress: () => {},
-              },
-            ]
+            [{ text: 'OK' }]
           );
         } else {
-          // iOS: Partager directement avec le texte
           const fileUri = `${FileSystem.cacheDirectory}story.png`;
-          await FileSystem.copyAsync({
-            from: uri,
-            to: fileUri,
-          });
+          await FileSystem.copyAsync({ from: uri, to: fileUri });
           
           await Share.share({
             message: `Envoie-moi un message anonyme ! 🎭\n\n${shareLink}`,
@@ -131,6 +121,51 @@ export default function HomeScreen() {
       }
     } finally {
       setSharing(false);
+    }
+  };
+
+  const handleShareMessage = async (message: Message) => {
+    if (sharingMessageId) return;
+    setSharingMessageId(message.id);
+    setCurrentShareMessage(message);
+    
+    try {
+      const { status } = await MediaLibrary.requestPermissionsAsync();
+      
+      // Attendre un peu pour que le ViewShot soit prêt
+      setTimeout(async () => {
+        if (messageViewShotRef.current) {
+          const uri = await messageViewShotRef.current.capture();
+          
+          if (Platform.OS === 'android') {
+            const asset = await MediaLibrary.createAssetAsync(uri);
+            await MediaLibrary.createAlbumAsync('AvousSansFiltre', asset, false);
+            
+            await Share.share({
+              message: `Regarde ce message anonyme que j'ai reçu ! 😮\n\nEnvoie-moi aussi un message: ${shareLink}`,
+              title: 'Message Anonyme',
+            });
+            
+            Alert.alert('Partagé!', 'L\'image a été sauvegardée et partagée!');
+          } else {
+            const fileUri = `${FileSystem.cacheDirectory}message_${message.id}.png`;
+            await FileSystem.copyAsync({ from: uri, to: fileUri });
+            
+            await Share.share({
+              message: `Regarde ce message anonyme que j'ai reçu ! 😮\n\nEnvoie-moi aussi un message: ${shareLink}`,
+              url: fileUri,
+              title: 'Message Anonyme',
+            });
+          }
+        }
+        setSharingMessageId(null);
+        setCurrentShareMessage(null);
+      }, 100);
+    } catch (error) {
+      console.error('Error sharing message:', error);
+      Alert.alert('Erreur', 'Impossible de partager le message');
+      setSharingMessageId(null);
+      setCurrentShareMessage(null);
     }
   };
 
@@ -206,6 +241,17 @@ export default function HomeScreen() {
       <View style={styles.messageFooter}>
         <Text style={styles.messageDate}>{formatDate(item.created_at)}</Text>
         <View style={styles.messageActions}>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() => handleShareMessage(item)}
+            disabled={sharingMessageId === item.id}
+          >
+            {sharingMessageId === item.id ? (
+              <ActivityIndicator size="small" color="#4CAF50" />
+            ) : (
+              <Ionicons name="share-social" size={20} color="#4CAF50" />
+            )}
+          </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => handleReport(item.id)}
@@ -323,6 +369,48 @@ export default function HomeScreen() {
           </LinearGradient>
         </ViewShot>
       </View>
+
+      {/* Hidden Message Share Image Generator */}
+      {currentShareMessage && (
+        <View style={styles.hiddenContainer}>
+          <ViewShot ref={messageViewShotRef} options={{ format: 'png', quality: 1.0 }}>
+            <LinearGradient
+              colors={['#F72585', '#E63990', '#FF7A18']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 1 }}
+              style={styles.messageShareContainer}
+            >
+              <View style={styles.messageShareContent}>
+                <Image
+                  source={require('../../assets/logo.jpg')}
+                  style={styles.messageShareLogo}
+                  resizeMode="contain"
+                />
+
+                <Text style={styles.messageShareTitle}>Message Anonyme Reçu</Text>
+
+                <View style={styles.messageShareBox}>
+                  <Ionicons name="chatbubble-ellipses" size={40} color="#F72585" style={styles.messageIcon} />
+                  <Text style={styles.messageShareText}>{currentShareMessage.content}</Text>
+                  <Text style={styles.messageShareDate}>
+                    {formatDate(currentShareMessage.created_at)}
+                  </Text>
+                </View>
+
+                <View style={styles.messageShareCTA}>
+                  <Text style={styles.messageShareCTAText}>Envoie-moi ton message anonyme !</Text>
+                  <Ionicons name="arrow-down" size={32} color="#FFFFFF" />
+                </View>
+
+                <View style={styles.messageShareFooter}>
+                  <Text style={styles.messageShareFooterText}>AvousSansFiltre</Text>
+                  <Text style={styles.messageShareFooterSubtext}>100% Anonyme</Text>
+                </View>
+              </View>
+            </LinearGradient>
+          </ViewShot>
+        </View>
+      )}
     </LinearGradient>
   );
 }
@@ -483,5 +571,80 @@ const styles = StyleSheet.create({
     height: 36,
     backgroundColor: '#FFFFFF',
     borderRadius: 2,
+  },
+  messageShareContainer: {
+    width: 1080,
+    height: 1920,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  messageShareContent: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 100,
+    paddingHorizontal: 80,
+  },
+  messageShareLogo: {
+    width: 250,
+    height: 250,
+  },
+  messageShareTitle: {
+    fontSize: 56,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginTop: 40,
+  },
+  messageShareBox: {
+    backgroundColor: 'rgba(255,255,255,0.95)',
+    borderRadius: 30,
+    padding: 60,
+    width: '90%',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+  },
+  messageIcon: {
+    marginBottom: 30,
+  },
+  messageShareText: {
+    fontSize: 48,
+    color: '#1A1A1A',
+    textAlign: 'center',
+    lineHeight: 64,
+    fontWeight: '600',
+  },
+  messageShareDate: {
+    fontSize: 32,
+    color: '#888888',
+    marginTop: 30,
+  },
+  messageShareCTA: {
+    alignItems: 'center',
+    marginTop: 60,
+  },
+  messageShareCTAText: {
+    fontSize: 44,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  messageShareFooter: {
+    alignItems: 'center',
+  },
+  messageShareFooterText: {
+    fontSize: 42,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  messageShareFooterSubtext: {
+    fontSize: 32,
+    color: 'rgba(255,255,255,0.8)',
+    marginTop: 10,
   },
 });
