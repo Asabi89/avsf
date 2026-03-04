@@ -12,7 +12,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr
 from typing import List, Optional
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 from better_profanity import profanity
@@ -74,7 +74,7 @@ class User(BaseModel):
     name: str
     unique_link: str = Field(default_factory=lambda: str(uuid.uuid4())[:8])
     push_token: Optional[str] = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class UserInDB(User):
     hashed_password: str
@@ -102,7 +102,7 @@ class Message(BaseModel):
     sender_ip: str
     is_blocked: bool = False
     report_count: int = 0
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class MessageResponse(BaseModel):
     id: str
@@ -118,7 +118,7 @@ class Report(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     message_id: str
     reason: Optional[str] = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class PushTokenUpdate(BaseModel):
     push_token: str
