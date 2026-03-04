@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   RefreshControl,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -34,17 +35,24 @@ export default function HomeScreen() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    fetchMessages();
-  }, []);
+    if (token) {
+      fetchMessages();
+    }
+  }, [token]);
 
   const fetchMessages = async () => {
+    if (!token) return;
+    
     try {
       const response = await axios.get(`${API_URL}/api/messages`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setMessages(response.data);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error fetching messages:', error);
+      if (error.response?.status === 401) {
+        Alert.alert('Session expirée', 'Veuillez vous reconnecter');
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -163,6 +171,21 @@ export default function HomeScreen() {
     </View>
   );
 
+  if (loading) {
+    return (
+      <LinearGradient
+        colors={['#F72585', '#E63990', '#FF7A18']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={styles.container}
+      >
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#FFFFFF" />
+        </View>
+      </LinearGradient>
+    );
+  }
+
   return (
     <LinearGradient
       colors={['#F72585', '#E63990', '#FF7A18']}
@@ -236,6 +259,11 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
     paddingTop: 60,

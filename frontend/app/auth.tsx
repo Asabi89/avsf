@@ -9,11 +9,11 @@ import {
   Platform,
   ScrollView,
   Alert,
+  Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from './contexts/AuthContext';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 
 export default function AuthScreen() {
   const [isLogin, setIsLogin] = useState(true);
@@ -61,7 +61,11 @@ export default function AuthScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <Ionicons name="chatbubble-ellipses" size={64} color="#FFFFFF" />
+            <Image
+              source={require('../assets/logo.jpg')}
+              style={styles.logo}
+              resizeMode="contain"
+            />
             <Text style={styles.title}>AvousSansFiltre</Text>
             <Text style={styles.subtitle}>
               Recevez des messages anonymes de vos amis
@@ -71,10 +75,10 @@ export default function AuthScreen() {
           <View style={styles.formContainer}>
             {!isLogin && (
               <View style={styles.inputContainer}>
-                <Ionicons name="person-outline" size={20} color="#FFFFFF" style={styles.inputIcon} />
+                <Text style={styles.inputLabel}>Nom</Text>
                 <TextInput
                   style={styles.input}
-                  placeholder="Nom"
+                  placeholder="Votre nom"
                   placeholderTextColor="rgba(255,255,255,0.6)"
                   value={name}
                   onChangeText={setName}
@@ -84,10 +88,10 @@ export default function AuthScreen() {
             )}
 
             <View style={styles.inputContainer}>
-              <Ionicons name="mail-outline" size={20} color="#FFFFFF" style={styles.inputIcon} />
+              <Text style={styles.inputLabel}>Email</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Email"
+                placeholder="votre@email.com"
                 placeholderTextColor="rgba(255,255,255,0.6)"
                 value={email}
                 onChangeText={setEmail}
@@ -97,10 +101,10 @@ export default function AuthScreen() {
             </View>
 
             <View style={styles.inputContainer}>
-              <Ionicons name="lock-closed-outline" size={20} color="#FFFFFF" style={styles.inputIcon} />
+              <Text style={styles.inputLabel}>Mot de passe</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Mot de passe"
+                placeholder="••••••••"
                 placeholderTextColor="rgba(255,255,255,0.6)"
                 value={password}
                 onChangeText={setPassword}
@@ -151,6 +155,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 48,
   },
+  logo: {
+    width: 120,
+    height: 120,
+    marginBottom: 16,
+    borderRadius: 20,
+  },
   title: {
     fontSize: 32,
     fontWeight: 'bold',
@@ -167,23 +177,23 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    borderRadius: 12,
     marginBottom: 16,
-    paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
   },
-  inputIcon: {
-    marginRight: 12,
+  inputLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 8,
   },
   input: {
-    flex: 1,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 12,
     height: 56,
+    paddingHorizontal: 16,
     color: '#FFFFFF',
     fontSize: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
   },
   submitButton: {
     backgroundColor: '#FFFFFF',
