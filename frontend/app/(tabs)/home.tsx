@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,8 @@ import {
   RefreshControl,
   Alert,
   ActivityIndicator,
+  Modal,
+  Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,6 +17,8 @@ import { useAuth } from '../contexts/AuthContext';
 import axios from 'axios';
 import * as Clipboard from 'expo-clipboard';
 import { Share } from 'react-native';
+import ViewShot from 'react-native-view-shot';
+import * as Sharing from 'expo-sharing';
 
 interface Message {
   id: string;
@@ -33,6 +37,10 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const viewShotRef = useRef<any>(null);
+
+  const shareLink = `${APP_URL}/send/${user?.unique_link}`;
 
   useEffect(() => {
     if (token) {
@@ -65,20 +73,37 @@ export default function HomeScreen() {
   };
 
   const handleCopyLink = async () => {
-    const shareLink = `${APP_URL}/send/${user?.unique_link}`;
     await Clipboard.setStringAsync(shareLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleShareLink = async () => {
-    const shareLink = `${APP_URL}/send/${user?.unique_link}`;
+  const handleShareText = async () => {
     try {
       await Share.share({
-        message: `Envoie-moi un message anonyme ! 🎭\n${shareLink}`,
+        message: `Envoie-moi un message anonyme ! 🎭\n\n${shareLink}`,
       });
     } catch (error) {
       console.error('Error sharing:', error);
+    }
+  };
+
+  const handleShareStory = async () => {
+    try {
+      if (viewShotRef.current) {
+        const uri = await viewShotRef.current.capture();
+        
+        const isAvailable = await Sharing.isAvailableAsync();
+        if (isAvailable) {
+          await Sharing.shareAsync(uri, {
+            mimeType: 'image/png',
+            dialogTitle: 'Partager en story',
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error sharing story:', error);
+      Alert.alert('Erreur', 'Impossible de partager en story');
     }
   };
 
@@ -194,10 +219,13 @@ export default function HomeScreen() {
       style={styles.container}
     >
       <View style={styles.header}>
-        <View>
-          <Text style={styles.headerTitle}>Messages reçus</Text>
-          <Text style={styles.headerSubtitle}>{messages.length} messages</Text>
+        <View style={styles.headerTop}>
+          <View>
+            <Text style={styles.headerTitle}>Messages reçus</Text>
+            <Text style={styles.headerSubtitle}>{messages.length} messages</Text>
+          </View>
         </View>
+        
         <View style={styles.headerButtons}>
           <TouchableOpacity
             style={styles.headerButton}
@@ -205,18 +233,18 @@ export default function HomeScreen() {
           >
             <Ionicons
               name={copied ? 'checkmark' : 'copy-outline'}
-              size={20}
+              size={18}
               color="#FFFFFF"
             />
             <Text style={styles.headerButtonText}>
-              {copied ? 'Copié!' : 'Lien'}
+              {copied ? 'Copié!' : 'Copier'}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.headerButton}
-            onPress={handleShareLink}
+            onPress={() => setShowShareModal(true)}
           >
-            <Ionicons name="share-social-outline" size={20} color="#FFFFFF" />
+            <Ionicons name="share-social-outline" size={18} color="#FFFFFF" />
             <Text style={styles.headerButtonText}>Partager</Text>
           </TouchableOpacity>
         </View>
@@ -231,7 +259,7 @@ export default function HomeScreen() {
           </Text>
           <TouchableOpacity
             style={styles.emptyShareButton}
-            onPress={handleShareLink}
+            onPress={() => setShowShareModal(true)}
           >
             <Ionicons name="share-social" size={20} color="#F72585" />
             <Text style={styles.emptyShareButtonText}>Partager mon lien</Text>
@@ -252,6 +280,110 @@ export default function HomeScreen() {
           }
         />
       )}
+
+      {/* Share Modal */}
+      <Modal
+        visible={showShareModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowShareModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Partager votre lien</Text>
+              <TouchableOpacity onPress={() => setShowShareModal(false)}>
+                <Ionicons name="close" size={24} color="#666666" />
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity
+              style={styles.shareOption}
+              onPress={() => {
+                setShowShareModal(false);
+                handleShareText();
+              }}
+            >
+              <View style={styles.shareOptionIcon}>
+                <Ionicons name="share-social" size={24} color="#F72585" />
+              </View>
+              <View style={styles.shareOptionText}>
+                <Text style={styles.shareOptionTitle}>Partager le lien</Text>
+                <Text style={styles.shareOptionSubtitle}>
+                  Partagez via messages, email, etc.
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#CCCCCC" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.shareOption}
+              onPress={() => {
+                setShowShareModal(false);
+                handleShareStory();
+              }}
+            >
+              <View style={styles.shareOptionIcon}>
+                <Ionicons name="images" size={24} color="#FF7A18" />
+              </View>
+              <View style={styles.shareOptionText}>
+                <Text style={styles.shareOptionTitle}>Partager en story</Text>
+                <Text style={styles.shareOptionSubtitle}>
+                  Image + lien pour Instagram/Facebook stories
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#CCCCCC" />
+            </TouchableOpacity>
+
+            <View style={styles.linkPreview}>
+              <Text style={styles.linkPreviewLabel}>Votre lien:</Text>
+              <Text style={styles.linkPreviewText} numberOfLines={1}>
+                {shareLink}
+              </Text>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Hidden Story Image Generator */}
+      <View style={styles.hiddenContainer}>
+        <ViewShot ref={viewShotRef} options={{ format: 'png', quality: 1.0 }}>
+          <LinearGradient
+            colors={['#F72585', '#E63990', '#FF7A18']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={styles.storyContainer}
+          >
+            <View style={styles.storyContent}>
+              <Image
+                source={require('../../assets/logo.jpg')}
+                style={styles.storyLogo}
+                resizeMode="contain"
+              />
+
+              <View style={styles.storyTextContainer}>
+                <Text style={styles.storyMainText}>
+                  Dis-moi tes pensées
+                </Text>
+                <Text style={styles.storyMainText}>
+                  ou tes secrets
+                </Text>
+              </View>
+
+              <View style={styles.arrowContainer}>
+                <Ionicons name="arrow-down" size={48} color="#FFFFFF" />
+                <Text style={styles.arrowText}>Clique sur le lien ↓</Text>
+              </View>
+
+              <View style={styles.storyFooter}>
+                <Text style={styles.storyFooterText}>100% Anonyme</Text>
+                <View style={styles.storyFooterDivider} />
+                <Text style={styles.storyFooterText}>AvousSansFiltre</Text>
+              </View>
+            </View>
+          </LinearGradient>
+        </ViewShot>
+      </View>
     </LinearGradient>
   );
 }
@@ -268,10 +400,10 @@ const styles = StyleSheet.create({
   header: {
     paddingTop: 60,
     paddingHorizontal: 24,
-    paddingBottom: 24,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    paddingBottom: 20,
+  },
+  headerTop: {
+    marginBottom: 16,
   },
   headerTitle: {
     fontSize: 32,
@@ -285,20 +417,24 @@ const styles = StyleSheet.create({
   },
   headerButtons: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 12,
   },
   headerButton: {
+    flex: 1,
     backgroundColor: 'rgba(255,255,255,0.2)',
     borderRadius: 12,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    justifyContent: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
   },
   headerButtonText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
   },
   listContent: {
@@ -372,5 +508,130 @@ const styles = StyleSheet.create({
     color: '#F72585',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#1A1A1A',
+  },
+  shareOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    backgroundColor: '#F8F8F8',
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  shareOptionIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  shareOptionText: {
+    flex: 1,
+  },
+  shareOptionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#1A1A1A',
+    marginBottom: 4,
+  },
+  shareOptionSubtitle: {
+    fontSize: 12,
+    color: '#888888',
+  },
+  linkPreview: {
+    marginTop: 16,
+    padding: 16,
+    backgroundColor: '#F8F8F8',
+    borderRadius: 12,
+  },
+  linkPreviewLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#888888',
+    marginBottom: 8,
+  },
+  linkPreviewText: {
+    fontSize: 14,
+    color: '#1A1A1A',
+  },
+  hiddenContainer: {
+    position: 'absolute',
+    left: -10000,
+    top: -10000,
+  },
+  storyContainer: {
+    width: 1080,
+    height: 1920,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  storyContent: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 120,
+    paddingHorizontal: 60,
+  },
+  storyLogo: {
+    width: 400,
+    height: 400,
+  },
+  storyTextContainer: {
+    alignItems: 'center',
+  },
+  storyMainText: {
+    fontSize: 72,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+  arrowContainer: {
+    alignItems: 'center',
+  },
+  arrowText: {
+    fontSize: 48,
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    marginTop: 16,
+  },
+  storyFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 24,
+  },
+  storyFooterText: {
+    fontSize: 36,
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  storyFooterDivider: {
+    width: 4,
+    height: 36,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 2,
   },
 });
