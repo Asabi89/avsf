@@ -19,7 +19,11 @@
       },
       "package": "com.avoussansfiltre.app",
       "edgeToEdgeEnabled": true,
-      "permissions": []
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES"
+      ]
     },
     "web": {
       "bundler": "metro",

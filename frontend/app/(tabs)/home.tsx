@@ -9,13 +9,16 @@ import {
   Alert,
   ActivityIndicator,
   Image,
+  Share,
+  Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/AuthContext';
 import axios from 'axios';
 import ViewShot from 'react-native-view-shot';
-import * as Sharing from 'expo-sharing';
+import * as FileSystem from 'expo-file-system';
+import * as MediaLibrary from 'expo-media-library';
 
 interface Message {
   id: string;
@@ -73,23 +76,59 @@ export default function HomeScreen() {
     setSharing(true);
     
     try {
+      // Demander permission pour la galerie
+      const { status } = await MediaLibrary.requestPermissionsAsync();
+      
       if (viewShotRef.current) {
+        // Capturer l'image
         const uri = await viewShotRef.current.capture();
         
-        const isAvailable = await Sharing.isAvailableAsync();
-        if (isAvailable) {
-          await Sharing.shareAsync(uri, {
-            mimeType: 'image/png',
-            dialogTitle: `Partager - ${shareLink}`,
-            UTI: 'public.png',
+        if (Platform.OS === 'android') {
+          // Android: Sauvegarder dans la galerie puis partager
+          const asset = await MediaLibrary.createAssetAsync(uri);
+          await MediaLibrary.createAlbumAsync('AvousSansFiltre', asset, false);
+          
+          // Partager avec le lien en caption
+          await Share.share({
+            message: `Envoie-moi un message anonyme ! 🎭\n\n${shareLink}`,
+            title: 'AvousSansFiltre',
           });
+          
+          Alert.alert(
+            'Image sauvegardée!',
+            `L'image a été sauvegardée dans votre galerie. Partagez-la en story avec le lien copié:\n\n${shareLink}`,
+            [
+              {
+                text: 'OK',
+                onPress: () => {},
+              },
+            ]
+          );
         } else {
-          Alert.alert('Erreur', 'Partage non disponible sur cet appareil');
+          // iOS: Partager directement avec le texte
+          const fileUri = `${FileSystem.cacheDirectory}story.png`;
+          await FileSystem.copyAsync({
+            from: uri,
+            to: fileUri,
+          });
+          
+          await Share.share({
+            message: `Envoie-moi un message anonyme ! 🎭\n\n${shareLink}`,
+            url: fileUri,
+            title: 'AvousSansFiltre',
+          });
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error sharing:', error);
-      Alert.alert('Erreur', 'Impossible de partager');
+      if (error.message?.includes('permission')) {
+        Alert.alert(
+          'Permission requise',
+          'Autorisez l\'accès à la galerie pour sauvegarder l\'image.'
+        );
+      } else {
+        Alert.alert('Erreur', 'Impossible de partager');
+      }
     } finally {
       setSharing(false);
     }
@@ -272,11 +311,7 @@ export default function HomeScreen() {
 
               <View style={styles.arrowContainer}>
                 <Ionicons name="arrow-down" size={48} color="#FFFFFF" />
-                <Text style={styles.arrowText}>Clique sur le lien ↓</Text>
-              </View>
-
-              <View style={styles.storyLink}>
-                <Text style={styles.storyLinkText}>{shareLink}</Text>
+                <Text style={styles.arrowText}>Swipe up pour le lien ↑</Text>
               </View>
 
               <View style={styles.storyFooter}>
@@ -415,6 +450,7 @@ const styles = StyleSheet.create({
   },
   storyTextContainer: {
     alignItems: 'center',
+    marginTop: 80,
   },
   storyMainText: {
     fontSize: 72,
@@ -424,26 +460,13 @@ const styles = StyleSheet.create({
   },
   arrowContainer: {
     alignItems: 'center',
+    marginTop: 120,
   },
   arrowText: {
-    fontSize: 48,
+    fontSize: 42,
     color: '#FFFFFF',
     fontWeight: 'bold',
     marginTop: 16,
-  },
-  storyLink: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    paddingVertical: 20,
-    paddingHorizontal: 40,
-    borderRadius: 20,
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
-  },
-  storyLinkText: {
-    fontSize: 32,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    textAlign: 'center',
   },
   storyFooter: {
     flexDirection: 'row',
