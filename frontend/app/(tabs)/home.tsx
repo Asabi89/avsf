@@ -12,6 +12,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/AuthContext';
 import axios from 'axios';
+import * as Clipboard from 'expo-clipboard';
+import { Share } from 'react-native';
 
 interface Message {
   id: string;
@@ -22,12 +24,14 @@ interface Message {
 }
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+const APP_URL = 'https://whisper-app-core.preview.emergentagent.com';
 
 export default function HomeScreen() {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetchMessages();
@@ -50,6 +54,24 @@ export default function HomeScreen() {
   const handleRefresh = () => {
     setRefreshing(true);
     fetchMessages();
+  };
+
+  const handleCopyLink = async () => {
+    const shareLink = `${APP_URL}/send/${user?.unique_link}`;
+    await Clipboard.setStringAsync(shareLink);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleShareLink = async () => {
+    const shareLink = `${APP_URL}/send/${user?.unique_link}`;
+    try {
+      await Share.share({
+        message: `Envoie-moi un message anonyme ! 🎭\n${shareLink}`,
+      });
+    } catch (error) {
+      console.error('Error sharing:', error);
+    }
   };
 
   const handleDelete = async (messageId: string) => {
@@ -107,10 +129,12 @@ export default function HomeScreen() {
     const date = new Date(dateString);
     const now = new Date();
     const diff = now.getTime() - date.getTime();
+    const minutes = Math.floor(diff / (1000 * 60));
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const days = Math.floor(hours / 24);
 
-    if (hours < 1) return 'Il y a quelques minutes';
+    if (minutes < 1) return 'À l\'instant';
+    if (minutes < 60) return `Il y a ${minutes} min`;
     if (hours < 24) return `Il y a ${hours}h`;
     if (days < 7) return `Il y a ${days}j`;
     return date.toLocaleDateString('fr-FR');
@@ -147,8 +171,32 @@ export default function HomeScreen() {
       style={styles.container}
     >
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Messages reçus</Text>
-        <Text style={styles.headerSubtitle}>{messages.length} messages</Text>
+        <View>
+          <Text style={styles.headerTitle}>Messages reçus</Text>
+          <Text style={styles.headerSubtitle}>{messages.length} messages</Text>
+        </View>
+        <View style={styles.headerButtons}>
+          <TouchableOpacity
+            style={styles.headerButton}
+            onPress={handleCopyLink}
+          >
+            <Ionicons
+              name={copied ? 'checkmark' : 'copy-outline'}
+              size={20}
+              color="#FFFFFF"
+            />
+            <Text style={styles.headerButtonText}>
+              {copied ? 'Copié!' : 'Lien'}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.headerButton}
+            onPress={handleShareLink}
+          >
+            <Ionicons name="share-social-outline" size={20} color="#FFFFFF" />
+            <Text style={styles.headerButtonText}>Partager</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {messages.length === 0 ? (
@@ -158,6 +206,13 @@ export default function HomeScreen() {
           <Text style={styles.emptySubtext}>
             Partagez votre lien pour recevoir des messages anonymes
           </Text>
+          <TouchableOpacity
+            style={styles.emptyShareButton}
+            onPress={handleShareLink}
+          >
+            <Ionicons name="share-social" size={20} color="#F72585" />
+            <Text style={styles.emptyShareButtonText}>Partager mon lien</Text>
+          </TouchableOpacity>
         </View>
       ) : (
         <FlatList
@@ -186,6 +241,9 @@ const styles = StyleSheet.create({
     paddingTop: 60,
     paddingHorizontal: 24,
     paddingBottom: 24,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
   headerTitle: {
     fontSize: 32,
@@ -196,6 +254,24 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: 'rgba(255,255,255,0.8)',
     marginTop: 4,
+  },
+  headerButtons: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  headerButton: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  headerButtonText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '600',
   },
   listContent: {
     padding: 16,
@@ -253,5 +329,20 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.8)',
     marginTop: 8,
     textAlign: 'center',
+  },
+  emptyShareButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    marginTop: 24,
+    gap: 8,
+  },
+  emptyShareButtonText: {
+    color: '#F72585',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
