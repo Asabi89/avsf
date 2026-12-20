@@ -250,6 +250,37 @@ ul { margin: 0; padding: 0; list-style: none; }
 .progress > span { display:block; height:100%; border-radius: var(--radius-pill);
   background: linear-gradient(90deg, #8ED000, var(--primary-lime)); width: 0; transition: width 1.1s cubic-bezier(.22,.61,.36,1); }
 
+/* ---------- Upcoming edition cards (homepage) ---------- */
+.edition-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 18px 20px; border-radius: var(--radius-md); border: 1.5px solid var(--border);
+  background: #fff; min-width: 210px; flex: 1; transition: all .18s ease;
+}
+.edition-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); border-color: var(--forest-green); }
+.edition-card.active { background: var(--light-lime); border-color: var(--primary-lime); }
+.edition-arrow { flex: none; width: 36px; height: 36px; border-radius: var(--radius-pill);
+  background: var(--off-white); color: var(--forest-green); display: flex; align-items: center; justify-content: center; transition: all .18s ease; }
+.edition-card.active .edition-arrow, .edition-card:hover .edition-arrow { background: var(--forest-green); color: var(--primary-lime); }
+
+/* ---------- Hero illustration organic blob ---------- */
+.hero-art { position: relative; }
+.hero-art .blob {
+  position: absolute; inset: -6% -4% -6% -4%; z-index: -1; border-radius: 48% 52% 55% 45% / 55% 48% 52% 45%;
+  background: radial-gradient(circle at 60% 40%, var(--light-lime), #EAF7CF 70%);
+}
+.hero-art img { position: relative; z-index: 1; }
+.spark-mark { position: absolute; color: var(--primary-lime); }
+
+/* ---------- Photo tiles (gallery / ambiance) ---------- */
+.photo-tile { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
+.photo-tile .play-btn { position: absolute; inset: 0; margin: auto; width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(255,255,255,.92); color: var(--forest-green); display: flex; align-items: center; justify-content: center; border: none;
+  box-shadow: var(--shadow-card); transition: transform .18s ease; }
+.photo-tile .play-btn:hover { transform: scale(1.08); }
+.carousel-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--border); background: #fff;
+  color: var(--forest-green); display: inline-flex; align-items: center; justify-content: center; transition: all .16s ease; }
+.carousel-btn:hover { background: var(--forest-green); color: #fff; border-color: var(--forest-green); }
+
 /* ---------- Event card visual (placeholder art) ---------- */
 .evt-visual {
   position: relative; border-radius: var(--radius-md); overflow: hidden;

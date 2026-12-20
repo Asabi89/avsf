@@ -21,16 +21,19 @@
 
   const base = function () { return window.CM.pathPrefix || ''; };
 
-  /* ---------- Homepage: compact upcoming-editions strip ---------- */
+  /* ---------- Homepage: upcoming-editions cards (first highlighted) ---------- */
   Events.renderUpcomingStrip = function (mountId) {
     const mount = document.getElementById(mountId);
     if (!mount) return;
     mount.innerHTML = D.events.map(function (ev, i) {
-      const active = i === 0 ? 'chip active' : 'chip';
+      const on = i === 0;
       return (
-        '<a class="' + active + '" href="' + base() + 'evenements.html#' + ev.id + '" style="flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px;min-width:180px">' +
-          '<span class="flex items-center gap-2 font-bold" style="color:var(--forest-green)">' + window.CM.icon.pin + ev.city + '</span>' +
-          '<span class="flex items-center gap-2 text-sm text-muted">' + window.CM.icon.calendar + ev.shortDate + '</span>' +
+        '<a class="edition-card' + (on ? ' active' : '') + '" href="' + base() + 'evenements.html#' + ev.id + '">' +
+          '<div>' +
+            '<span class="flex items-center gap-1.5 font-bold" style="color:var(--forest-green)">' + window.CM.icon.pin + ev.city + '</span>' +
+            '<span class="flex items-center gap-1.5 text-sm text-muted mt-1.5">' + window.CM.icon.calendar + ev.shortDate + '</span>' +
+          '</div>' +
+          '<span class="edition-arrow">' + window.CM.icon.chevronR + '</span>' +
         '</a>'
       );
     }).join('');

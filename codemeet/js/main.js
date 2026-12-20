@@ -32,6 +32,23 @@
     glass: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16l-7 9v6"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>',
     mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>',
     phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>',
+    zap: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    trophy: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/></svg>',
+    play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    chevronR: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  };
+
+  // Logo mark: boxless </> (chevrons in brand/white, slash in lime) + wordmark.
+  CM.logo = function (dark) {
+    const chev = dark ? '#FFFFFF' : '#06452E';
+    const svg =
+      '<svg width="40" height="30" viewBox="0 0 44 32" fill="none" aria-hidden="true">' +
+        '<path d="M13 7 L5 16 L13 25" stroke="' + chev + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M31 7 L39 16 L31 25" stroke="' + chev + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M25 5 L19 27" stroke="#C4FF00" stroke-width="3.4" stroke-linecap="round"/>' +
+      '</svg>';
+    return '<span class="flex items-center gap-1.5">' + svg +
+      '<span class="logo-word"' + (dark ? ' style="color:#fff"' : '') + '>Code<span class="accent">Meet</span></span></span>';
   };
 
   const socialSvg = {
@@ -56,10 +73,7 @@
     }).join('');
 
     const logo =
-      '<a class="flex items-center gap-2.5" href="' + base + 'index.html" aria-label="CodeMeet — accueil">' +
-        '<img src="' + base + 'assets/logo.svg" alt="" width="40" height="40" />' +
-        '<span class="logo-word">Code<span class="accent">Meet</span></span>' +
-      '</a>';
+      '<a class="flex items-center" href="' + base + 'index.html" aria-label="CodeMeet — accueil">' + CM.logo(false) + '</a>';
 
     const header =
       '<header class="site-header"><div class="container"><div class="nav-inner">' +
@@ -77,8 +91,7 @@
     const mobile =
       '<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">' +
         '<div class="mobile-panel">' +
-          '<div class="flex items-center justify-between mb-2">' +
-            '<span class="logo-word">Code<span class="accent">Meet</span></span>' +
+          '<div class="flex items-center justify-between mb-2">' + CM.logo(false) +
             '<button class="hamburger" id="menuClose" aria-label="Fermer le menu">' + CM.icon.close + '</button>' +
           '</div>' +
           navLinks +
@@ -102,10 +115,7 @@
         '<div class="container" style="padding-block:56px 28px;">' +
           '<div class="grid gap-10 md:grid-cols-[1.6fr_1fr_1.2fr_1.2fr]">' +
             '<div>' +
-              '<div class="flex items-center gap-2.5 mb-4">' +
-                '<img src="' + base + 'assets/logo.svg" alt="" width="36" height="36"/>' +
-                '<span class="logo-word" style="color:#fff">Code<span class="accent">Meet</span></span>' +
-              '</div>' +
+              '<div class="flex items-center mb-4">' + CM.logo(true) + '</div>' +
               '<p class="text-sm leading-relaxed" style="max-width:320px">La communauté tech qui se rencontre, collabore et fête au Bénin.</p>' +
               '<div class="flex gap-2.5 mt-5">' +
                 '<a class="social-btn" href="#" aria-label="LinkedIn">' + socialSvg.linkedin + '</a>' +
