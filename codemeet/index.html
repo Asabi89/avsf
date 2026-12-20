@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeMeet — La soirée de la communauté tech du Bénin</title>
+  <meta name="description" content="CodeMeet : rencontres, échanges, collaborations, musique et détente entre passionnés de tech au Bénin. Réserve ton billet pour la prochaine édition." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { cmforest:'#06452E', cmdeep:'#003D29', cmlime:'#C4FF00', cmlight:'#E8FFB8', cmink:'#101510', cmmuted:'#606B63' },
+      fontFamily: { sans:['Satoshi','system-ui','sans-serif'], display:['"Baloo 2"','Satoshi','sans-serif'] }
+    } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body data-page="accueil">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="section" style="padding-top:48px;overflow:hidden">
+      <div class="container">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="reveal">
+            <span class="badge mb-5">🚀 Soirée Tech &amp; Networking</span>
+            <h1 class="text-5xl md:text-6xl font-display font-extrabold leading-[1.05]">
+              La soirée de la <span class="text-forest">communauté tech</span>
+              <span class="inline-block px-3 rounded-2xl" style="background:var(--light-lime)">du Bénin.</span>
+            </h1>
+            <p class="text-muted text-lg mt-5 max-w-lg">Rencontres, échanges, collaborations, musique et détente entre passionnés de tech.</p>
+
+            <div class="flex flex-wrap gap-x-7 gap-y-4 mt-7" id="heroBenefits"></div>
+
+            <div class="flex flex-wrap gap-3 mt-8">
+              <a href="#billets" class="btn btn-primary btn-lg">Acheter mon billet</a>
+              <a href="evenements.html" class="btn btn-outline btn-lg">Voir les éditions</a>
+            </div>
+          </div>
+
+          <div class="reveal d2 relative">
+            <div class="absolute inset-0 -z-10 rounded-[40px]" style="background:var(--light-lime);transform:rotate(-3deg)"></div>
+            <img src="assets/illustrations/hero-couple.png" alt="Deux jeunes professionnels tech béninois qui échangent en souriant, boissons à la main" class="rounded-[32px] w-full object-cover shadow-[var(--shadow-card)]" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TICKET PURCHASE PANEL ================= -->
+    <section id="billets" class="container" style="margin-top:-8px">
+      <div class="card p-5 md:p-7 reveal" style="box-shadow:var(--shadow-card)">
+        <div class="grid gap-6 lg:grid-cols-[auto_1fr_auto] items-center">
+          <!-- date + info -->
+          <div class="flex gap-5 items-stretch">
+            <div class="bg-forest text-white rounded-2xl px-5 py-4 text-center flex flex-col justify-center" style="min-width:104px">
+              <span class="text-lime font-bold text-xs tracking-wider">VEN</span>
+              <span class="font-display font-extrabold text-4xl leading-none my-1">15</span>
+              <span class="text-xs" style="opacity:.85">JAN 2027</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-display font-extrabold">CodeMeet – Édition Parakou</h2>
+              <ul class="text-sm text-muted mt-2 space-y-1.5">
+                <li class="flex items-center gap-2" id="panelTime"></li>
+                <li class="flex items-center gap-2" id="panelCity"></li>
+                <li class="flex items-center gap-2" id="panelCap"></li>
+              </ul>
+              <div class="mt-3 max-w-[260px]">
+                <div class="flex items-center gap-2 text-xs font-semibold mb-1" style="color:#B8870B">🔥 <span id="panelSold"></span></div>
+                <div class="progress"><span data-fill="47" id="panelBar"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ticket options -->
+          <div class="grid sm:grid-cols-2 gap-3 lg:border-l lg:border-r lg:px-6" style="border-color:var(--border)">
+            <div class="tkt-option selected" data-home-cat="standard">
+              <div class="flex items-center gap-3"><span class="radio-dot"></span>
+                <div><p class="font-bold">Standard</p><p class="text-xs text-muted">Accès soirée</p></div></div>
+              <span class="font-display font-extrabold">5 000 <span class="text-xs">FCFA</span></span>
+            </div>
+            <div class="tkt-option" data-home-cat="vip">
+              <div class="flex items-center gap-3"><span class="radio-dot"></span>
+                <div><p class="font-bold">👑 VIP</p><p class="text-xs text-muted">Accès prioritaire</p></div></div>
+              <span class="font-display font-extrabold">10 000 <span class="text-xs">FCFA</span></span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center lg:text-right">
+            <button class="btn btn-primary btn-lg btn-block lg:w-auto" id="homeBuy">🎟️ Acheter mon billet</button>
+            <div class="flex items-center gap-2 justify-center lg:justify-end mt-3 text-xs text-muted">
+              <span>🔒 Paiement sécurisé</span>
+              <span class="pay-logo" style="background:#FFCC00;color:#000;width:38px;height:24px;font-size:.6rem">MTN</span>
+              <span class="pay-logo" style="background:#0066B3;color:#fff;width:40px;height:24px;font-size:.6rem">Moov</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UPCOMING EDITIONS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+          <h2 class="text-3xl font-display font-extrabold flex items-center gap-2"><span class="spark">✦</span> Prochaines éditions</h2>
+          <a href="evenements.html" class="chip">Voir tous les événements →</a>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-2" id="upcomingStrip"></div>
+      </div>
+    </section>
+
+    <!-- ================= WHY PARTICIPATE (dark band) ================= -->
+    <section class="bg-forest text-white section" style="border-radius:40px;margin-inline:12px">
+      <div class="container">
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-center mb-10">Pourquoi participer à <span class="text-lime">CodeMeet</span> ?</h2>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY / AMBIANCE ================= -->
+    <section class="section">
+      <div class="container">
+        <h2 class="text-3xl font-display font-extrabold text-center mb-8 flex items-center justify-center gap-2"><span class="spark">✦</span> L'ambiance CodeMeet <span class="spark">✦</span></h2>
+        <div class="grid gap-4 md:grid-cols-4" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNITY STATS ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="card p-8 md:p-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center reveal">
+          <div>
+            <h2 class="text-3xl font-display font-extrabold mb-3">Une communauté qui grandit</h2>
+            <p class="text-muted max-w-md">CodeMeet, c'est plus qu'une soirée. C'est une communauté de passionnés qui se rencontrent, partagent des idées et construisent ensemble.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div><p class="font-display font-extrabold text-4xl text-forest">1 200+</p><p class="text-sm text-muted mt-1">Membres</p></div>
+            <div class="border-x" style="border-color:var(--border)"><p class="font-display font-extrabold text-4xl text-forest">5</p><p class="text-sm text-muted mt-1">Villes</p></div>
+            <div><p class="font-display font-extrabold text-4xl text-forest">10+</p><p class="text-sm text-muted mt-1">Éditions</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <h2 class="text-3xl font-display font-extrabold text-center mb-8 flex items-center justify-center gap-2"><span class="spark">✦</span> Ils ont participé à CodeMeet</h2>
+        <div class="grid gap-5 md:grid-cols-3" id="testimonials"></div>
+      </div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section class="container section" style="padding-top:0">
+      <div class="rounded-[28px] p-7 md:p-9 flex flex-col md:flex-row items-center gap-6 reveal" style="background:var(--light-lime)">
+        <div class="flex items-center gap-4 flex-1">
+          <div class="shrink-0 w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-2xl">🔔</div>
+          <div>
+            <h3 class="text-2xl font-display font-extrabold">Ne marque aucune édition !</h3>
+            <p class="text-muted text-sm mt-1">Reçois les prochaines dates, les speakers et les actus CodeMeet.</p>
+          </div>
+        </div>
+        <form class="flex flex-col sm:flex-row w-full md:w-auto gap-3" data-newsletter>
+          <input class="input w-full sm:w-auto sm:min-w-[230px]" type="email" required placeholder="Ton adresse email" style="background:#fff" />
+          <button class="btn btn-dark w-full sm:w-auto">S'abonner →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= FAQ TEASER ================= -->
+    <section class="container section" style="padding-top:0">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-3xl font-display font-extrabold">Questions fréquentes</h2>
+        <a href="faq.html" class="chip">Voir toute la FAQ →</a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" id="faqTeaser"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.CM = window.CM || {}; window.CM.pathPrefix = '';</script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const D = window.CODEMEET, CM = window.CM;
+      const featured = D.events[0];
+
+      // hero benefits
+      const benefits = [
+        { ic: CM.icon.users, t: 'Rencontres tech' },
+        { ic: CM.icon.rocket, t: 'Networking' },
+        { ic: CM.icon.music, t: 'Musique' },
+        { ic: CM.icon.glass, t: 'Projets & collabs' },
+      ];
+      document.getElementById('heroBenefits').innerHTML = benefits.map(function (b) {
+        return '<div class="flex items-center gap-2.5"><span class="w-10 h-10 rounded-xl flex items-center justify-center text-forest" style="background:var(--light-lime)">' + b.ic + '</span><span class="font-semibold text-sm">' + b.t + '</span></div>';
+      }).join('');
+
+      // ticket panel data
+      document.getElementById('panelTime').innerHTML = CM.icon.clock + '<span>' + featured.time + '</span>';
+      document.getElementById('panelCity').innerHTML = CM.icon.pin + '<span>' + featured.city + '</span>';
+      document.getElementById('panelCap').innerHTML = CM.icon.users + '<span>' + featured.capacity + ' places</span>';
+      document.getElementById('panelSold').textContent = 'Déjà ' + featured.sold + ' billets vendus';
+      document.getElementById('panelBar').setAttribute('data-fill', Math.round(featured.sold / featured.capacity * 100));
+
+      // ticket option toggle
+      let homeCat = 'standard';
+      document.querySelectorAll('[data-home-cat]').forEach(function (o) {
+        o.addEventListener('click', function () {
+          homeCat = o.getAttribute('data-home-cat');
+          document.querySelectorAll('[data-home-cat]').forEach(function (x) { x.classList.remove('selected'); });
+          o.classList.add('selected');
+        });
+      });
+      document.getElementById('homeBuy').addEventListener('click', function () { window.Checkout.open(featured.id, homeCat); });
+
+      // upcoming strip
+      window.Events.renderUpcomingStrip('upcomingStrip');
+
+      // why grid
+      const why = [
+        { ic: CM.icon.users, t: 'Rencontrer', d: 'Des développeurs, designers, fondateurs et passionnés de tech.' },
+        { ic: CM.icon.rocket, t: 'Collaborer', d: 'Trouve des partenaires, rejoins des projets et crée des opportunités.' },
+        { ic: CM.icon.glass, t: 'Se détendre', d: 'Une ambiance conviviale avec musique, boissons et bonne vibe.' },
+        { ic: CM.icon.spark, t: 'Évoluer', d: 'Échange, inspiration et nouvelles idées pour ta carrière et tes projets.' },
+      ];
+      document.getElementById('whyGrid').innerHTML = why.map(function (w, i) {
+        return '<div class="reveal d' + (i + 1) + ' rounded-3xl p-6" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)">' +
+          '<span class="w-12 h-12 rounded-2xl flex items-center justify-center text-forest mb-4" style="background:var(--primary-lime)">' + w.ic + '</span>' +
+          '<h3 class="text-xl font-display font-extrabold mb-2">' + w.t + '</h3>' +
+          '<p class="text-sm" style="color:rgba(255,255,255,.75)">' + w.d + '</p></div>';
+      }).join('');
+
+      // gallery (placeholder tiles)
+      const galleryTiles = [
+        ['#0C6B45', '#06452E', 'Networking'], ['#003D29', '#0E7A4F', 'DJ set'],
+        ['#06452E', '#118A58', 'Communauté'], ['#0A5A3C', '#063B28', 'After']
+      ];
+      document.getElementById('gallery').innerHTML = galleryTiles.map(function (g, i) {
+        return '<div class="reveal d' + (i + 1) + ' rounded-3xl overflow-hidden" style="aspect-ratio:1/1;background:linear-gradient(135deg,' + g[0] + ',' + g[1] + ');position:relative;display:flex;align-items:flex-end;padding:16px">' +
+          '<span style="position:absolute;top:14px;right:14px;color:#C4FF00;opacity:.3;font-size:30px">' + CM.icon.code + '</span>' +
+          '<span class="text-white font-bold">' + g[2] + '</span></div>';
+      }).join('');
+
+      // testimonials
+      document.getElementById('testimonials').innerHTML = D.testimonials.map(function (t, i) {
+        return '<div class="card card-hover p-6 reveal d' + (i + 1) + '">' +
+          '<div class="flex items-center gap-3 mb-3"><div class="avatar flex items-center justify-center font-display font-extrabold text-forest">' + t.name[0] + '</div>' +
+          '<div><p class="font-bold leading-tight">' + t.name + '</p><p class="text-xs text-muted">' + t.role + '</p></div></div>' +
+          '<div class="stars mb-2">' + '★'.repeat(t.stars) + '</div>' +
+          '<p class="text-sm text-muted leading-relaxed">“' + t.text + '”</p></div>';
+      }).join('');
+
+      // faq teaser (first question of first 4 categories)
+      const teaser = D.faq.slice(0, 2).reduce(function (acc, cat) { return acc.concat(cat.items.slice(0, 1)); }, [])
+        .concat(D.faq.slice(2, 4).reduce(function (acc, cat) { return acc.concat(cat.items.slice(0, 1)); }, []));
+      document.getElementById('faqTeaser').innerHTML = teaser.map(function (q) {
+        return '<a href="faq.html" class="card p-5 flex items-center justify-between gap-3 card-hover"><span class="font-semibold">' + q.q + '</span><span class="text-forest">▾</span></a>';
+      }).join('');
+
+      window.CM.initReveal(); window.CM.initProgress();
+    });
+  </script>
+</body>
+</html>

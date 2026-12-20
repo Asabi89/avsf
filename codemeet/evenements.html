@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Événements — CodeMeet Bénin</title>
+  <meta name="description" content="Retrouve toutes les soirées CodeMeet, choisis ta ville et réserve tes billets en quelques clics." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { cmforest:'#06452E', cmdeep:'#003D29', cmlime:'#C4FF00', cmlight:'#E8FFB8', cmink:'#101510', cmmuted:'#606B63' },
+      fontFamily: { sans:['Satoshi','system-ui','sans-serif'], display:['"Baloo 2"','Satoshi','sans-serif'] }
+    } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body data-page="evenements">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="section" style="padding-top:40px;overflow:hidden">
+      <div class="container">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="reveal">
+            <span class="badge mb-5">📅 Nos événements</span>
+            <h1 class="text-4xl md:text-5xl font-display font-extrabold leading-[1.08]">Toutes les éditions <span class="text-forest">CodeMeet</span></h1>
+            <p class="text-muted text-lg mt-4 max-w-lg">Retrouve toutes les soirées, choisis ta ville et réserve tes billets en quelques clics.</p>
+          </div>
+          <div class="reveal d2 relative">
+            <div class="absolute inset-0 -z-10 rounded-[40px]" style="background:var(--light-lime);transform:rotate(3deg)"></div>
+            <img src="assets/illustrations/hero-couple.png" alt="Participants CodeMeet souriants, boissons à la main" class="rounded-[32px] w-full object-cover shadow-[var(--shadow-card)]" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="container">
+      <div class="card p-5 reveal">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4" role="group" aria-label="Filtrer par ville">
+          <span class="chip" data-filter-city="all">Tous les événements</span>
+          <span class="chip" data-filter-city="Parakou">Parakou</span>
+          <span class="chip" data-filter-city="Cotonou">Cotonou</span>
+          <span class="chip" data-filter-city="Porto-Novo">Porto-Novo</span>
+          <span class="chip" data-filter-city="Bohicon">Bohicon</span>
+          <span class="chip" data-filter-city="Kétou">Kétou</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-3" style="border-top:1px solid var(--border)">
+          <label class="text-sm font-semibold flex items-center gap-2">📅 Date
+            <input type="date" id="dateFilter" class="input" style="padding:9px 12px;width:auto" />
+          </label>
+          <button class="chip" id="dateClear">Réinitialiser la date</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEADING + SORT -->
+    <section class="container" style="margin-top:36px">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 class="text-2xl font-display font-extrabold flex items-center gap-2"><span class="spark">✦</span> Prochains événements <span class="text-muted text-base font-sans font-normal">(<span id="eventsCount">5</span>)</span></h2>
+        <label class="flex items-center gap-2 text-sm font-semibold">Trier par
+          <select id="sortSelect" class="input" style="padding:10px 14px;width:auto">
+            <option value="date-asc">Date (prochainement)</option>
+            <option value="date-desc">Date (plus éloignée)</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- EVENT CARDS (5-col desktop) -->
+      <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" id="eventsGrid"></div>
+    </section>
+
+    <!-- BOTTOM BANNER -->
+    <section class="container section">
+      <div class="bg-forest text-white rounded-[32px] p-8 md:p-12 grid gap-6 md:grid-cols-[1.5fr_1fr] items-center reveal">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-display font-extrabold">Tu organises un événement ?</h2>
+          <p class="mt-3" style="color:rgba(255,255,255,.8)">Collabore avec CodeMeet et fais rayonner ta communauté tech.</p>
+        </div>
+        <div class="md:text-right">
+          <button class="btn btn-primary btn-lg" id="proposeBtn">Proposer un événement →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.CM = window.CM || {}; window.CM.pathPrefix = '';</script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.Events.initListing();
+      var pb = document.getElementById('proposeBtn');
+      if (pb) pb.addEventListener('click', function () {
+        window.CM.toast('Merci ! Écris-nous à contact@codemeet.bj pour proposer ton événement.', { duration: 3600 });
+      });
+    });
+  </script>
+</body>
+</html>

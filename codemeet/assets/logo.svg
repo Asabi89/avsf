@@ -1,0 +1,6 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CodeMeet">
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="#06452E"/>
+  <path d="M18.5 16L12 24L18.5 32" stroke="#C4FF00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29.5 16L36 24L29.5 32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26.5 14L21.5 34" stroke="#C4FF00" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

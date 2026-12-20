@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon compte — CodeMeet Bénin</title>
+  <meta name="description" content="Connecte-toi pour gérer ton profil, retrouver tes billets CodeMeet et ton historique." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { cmforest:'#06452E', cmdeep:'#003D29', cmlime:'#C4FF00', cmlight:'#E8FFB8', cmink:'#101510', cmmuted:'#606B63' },
+      fontFamily: { sans:['Satoshi','system-ui','sans-serif'], display:['"Baloo 2"','Satoshi','sans-serif'] }
+    } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body data-page="compte">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section" style="padding-top:40px">
+      <div class="container">
+        <div class="mb-8">
+          <span class="badge mb-4">👤 Mon espace</span>
+          <h1 class="text-4xl font-display font-extrabold">Mon compte</h1>
+          <p class="text-muted mt-2">Gère ton profil, retrouve tes billets et ton historique.</p>
+        </div>
+
+        <!-- Demo disclaimer -->
+        <div class="card p-4 mb-7 flex items-start gap-3" style="background:#FFF9E8;border-color:#F0E2B8">
+          <span class="text-xl">ℹ️</span>
+          <p class="text-sm" style="color:#8A6D00">Espace de <b>démonstration</b>. L'authentification et les billets sont stockés localement dans ce navigateur (localStorage) : ce n'est pas une connexion sécurisée et cela ne prouve pas la possession réelle d'un billet. Un système en production nécessite un serveur sécurisé.</p>
+        </div>
+
+        <div id="accountRoot"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>window.CM = window.CM || {}; window.CM.pathPrefix = '';</script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
