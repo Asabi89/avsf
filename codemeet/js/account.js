@@ -250,7 +250,12 @@
     const base = window.CM.pathPrefix || '';
     const w = window.open('', '_blank', 'width=720,height=560');
     if (!w) { window.print(); return; }
-    w.document.write('<html><head><title>Billet CodeMeet</title><link rel="stylesheet" href="' + location.origin + base + 'css/styles.css"><style>body{padding:28px;font-family:sans-serif}</style></head><body>' + node.outerHTML + '</body></html>');
+    var origin = location.origin + base;
+    w.document.write('<html><head><title>Billet CodeMeet</title>' +
+      '<link rel="stylesheet" href="' + origin + 'css/tailwind.css">' +
+      '<link rel="stylesheet" href="' + origin + 'css/fonts.css">' +
+      '<link rel="stylesheet" href="' + origin + 'css/styles.css">' +
+      '<style>body{padding:28px}</style></head><body>' + node.outerHTML + '</body></html>');
     w.document.close(); setTimeout(function () { w.print(); }, 350);
   }
 

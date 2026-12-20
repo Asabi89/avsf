@@ -1,0 +1,18 @@
+/* ============================================================
+   CodeMeet — self-hosted fonts (no external CDN).
+   Display: Baloo 2 (rounded). Body: a clean grotesk self-hosted
+   under the "Satoshi" family name so the design renders identically
+   even with no network. To use the genuine Satoshi typeface, replace
+   the body woff2 files in assets/fonts/ with Satoshi's.
+   ============================================================ */
+
+/* ---- Display: Baloo 2 ---- */
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/baloo2-400.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/baloo2-500.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/baloo2-700.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-style: normal; font-weight: 800; font-display: swap; src: url('../assets/fonts/baloo2-800.woff2') format('woff2'); }
+
+/* ---- Body: self-hosted grotesk mapped to the "Satoshi" family ---- */
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/inter-400.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/inter-500.woff2') format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/inter-700.woff2') format('woff2'); }

@@ -312,15 +312,24 @@
     );
   }
 
-  /* ---- QR rendering (uses qrcodejs CDN if present, else placeholder) ---- */
+  /* ---- QR rendering (vendored qrcode-generator; placeholder if missing) ---- */
   CM_renderQR();
   function CM_renderQR() {
     window.CMqr = function (el, text, size) {
       size = size || 128;
       el.innerHTML = '';
-      if (window.QRCode) {
-        try { new window.QRCode(el, { text: text, width: size, height: size, correctLevel: window.QRCode.CorrectLevel.M }); return; }
-        catch (e) {}
+      if (typeof window.qrcode === 'function') {
+        try {
+          var qr = window.qrcode(0, 'M');   // type 0 = auto-size
+          qr.addData(String(text));
+          qr.make();
+          var count = qr.getModuleCount();
+          var cell = Math.max(2, Math.floor(size / count));
+          el.innerHTML = qr.createSvgTag({ cellSize: cell, margin: 0 });
+          var svg = el.querySelector('svg');
+          if (svg) { svg.setAttribute('width', size); svg.setAttribute('height', size); svg.style.display = 'block'; }
+          return;
+        } catch (e) {}
       }
       // Deterministic placeholder matrix (NOT a scannable code)
       el.appendChild(placeholderQR(text, size));
@@ -433,9 +442,12 @@
     if (!node) return;
     const w = window.open('', '_blank', 'width=720,height=560');
     if (!w) { window.print(); return; }
+    var origin = location.origin + base();
     w.document.write('<html><head><title>Billet CodeMeet</title>' +
-      '<link rel="stylesheet" href="' + location.origin + base() + 'css/styles.css">' +
-      '<style>body{padding:28px;background:#fff;font-family:sans-serif}</style></head><body>' +
+      '<link rel="stylesheet" href="' + origin + 'css/tailwind.css">' +
+      '<link rel="stylesheet" href="' + origin + 'css/fonts.css">' +
+      '<link rel="stylesheet" href="' + origin + 'css/styles.css">' +
+      '<style>body{padding:28px;background:#fff}</style></head><body>' +
       node.outerHTML + '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print()},300)}</scr' + 'ipt></body></html>');
     w.document.close();
   }
