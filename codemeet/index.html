@@ -26,24 +26,28 @@
 
   <main>
     <!-- ================= HERO ================= -->
-    <section class="container" style="padding-top:40px;overflow:visible">
-      <div class="grid lg:grid-cols-2 gap-10 items-center">
-        <div class="reveal">
-          <span class="badge mb-5">🚀 Soirée Tech &amp; Networking</span>
-          <h1 class="font-display font-extrabold leading-[1.02]" style="font-size:clamp(2.6rem,5.2vw,4rem)">
-            La soirée de la <span class="text-forest">communauté tech</span>
-            <span class="inline-block px-3 rounded-2xl leading-[1.15]" style="background:var(--light-lime)">du Bénin.</span>
-          </h1>
-          <p class="text-muted text-lg mt-5 max-w-lg">Rencontres, échanges, collaborations, musique et détente entre passionnés de tech.</p>
+    <section class="hero-wrap">
+      <!-- decorative organic blobs -->
+      <span class="deco-blob deco-blob-1" aria-hidden="true"></span>
+      <span class="deco-blob deco-blob-2" aria-hidden="true"></span>
+      <div class="container" style="position:relative;z-index:1;padding-top:36px">
+        <div class="grid lg:grid-cols-[1fr_1.05fr] gap-8 items-center">
+          <div class="reveal">
+            <span class="badge mb-5">🚀 Soirée Tech &amp; Networking</span>
+            <h1 class="font-display font-extrabold leading-[1.0]" style="font-size:clamp(2.6rem,5.4vw,4.1rem);color:var(--forest-green)">
+              La soirée de la<br>communauté tech<br>
+              <span class="inline-block px-3 rounded-2xl leading-[1.18] mt-1" style="background:var(--light-lime);color:var(--text-main)">du Bénin.</span>
+            </h1>
+            <p class="text-muted text-lg mt-5 max-w-md">Rencontres, échanges, collaborations, musique et détente entre passionnés de tech.</p>
 
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-7" id="heroBenefits"></div>
-        </div>
+            <div class="flex items-center gap-x-4 gap-y-3 mt-7 flex-wrap" id="heroBenefits"></div>
+          </div>
 
-        <div class="reveal d2 hero-art">
-          <span class="blob"></span>
-          <span class="spark-mark" style="top:4%;left:46%"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M7 5l2 3M17 5l-2 3"/></svg></span>
-          <img src="assets/illustrations/hero-couple.png" alt="Deux jeunes professionnels tech béninois qui échangent en souriant, boissons à la main"
-               style="width:100%;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 46%, #000 60%, transparent 78%);mask-image:radial-gradient(ellipse 72% 78% at 50% 46%, #000 60%, transparent 78%)" />
+          <div class="reveal d2 hero-art lg:-mt-10">
+            <span class="spark-mark" style="top:-2%;left:40%;color:var(--primary-lime)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v5M6.5 5l2.5 3.5M17.5 5l-2.5 3.5"/></svg></span>
+            <img src="assets/illustrations/hero-couple.png" alt="Deux jeunes professionnels tech béninois qui échangent en souriant, boissons à la main"
+                 style="width:100%;-webkit-mask-image:radial-gradient(ellipse 74% 80% at 50% 44%, #000 62%, transparent 80%);mask-image:radial-gradient(ellipse 74% 80% at 50% 44%, #000 62%, transparent 80%)" />
+          </div>
         </div>
       </div>
     </section>
@@ -59,31 +63,27 @@
               <span class="font-display font-extrabold text-4xl leading-none my-0.5">15</span>
               <span class="text-xs" style="opacity:.85">JAN 2027</span>
             </div>
-            <div>
+            <div class="min-w-0">
               <h2 class="text-lg font-display font-extrabold flex items-center gap-1.5" id="panelName"></h2>
-              <ul class="text-sm text-muted mt-2 space-y-1">
-                <li class="flex items-center gap-2" id="panelTime"></li>
-                <li class="flex items-center gap-2" id="panelCity"></li>
-                <li class="flex items-center gap-2" id="panelCap"></li>
-              </ul>
-              <div class="mt-2.5 max-w-[240px]">
-                <div class="flex items-center gap-1.5 text-xs font-semibold mb-1" style="color:#C98A00">🔥 <span id="panelSold"></span></div>
-                <div class="progress"><span data-fill="47" id="panelBar"></span></div>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-muted mt-2.5">
+                <span class="flex items-center gap-2" id="panelTime"></span>
+                <span class="flex items-center gap-2" id="panelCity"></span>
+                <span class="flex items-center gap-2" id="panelCap"></span>
+                <span class="flex items-center gap-1.5 font-semibold" style="color:#C98A00">🔥 <span id="panelSold"></span></span>
               </div>
+              <div class="progress mt-2.5" style="max-width:360px"><span data-fill="47" id="panelBar"></span></div>
             </div>
           </div>
 
           <!-- ticket options -->
           <div class="space-y-2.5 lg:px-6 lg:border-l lg:border-r" style="border-color:var(--border)">
             <div class="tkt-option selected" data-home-cat="standard" style="padding:12px 16px">
-              <div class="flex items-center gap-3"><span class="radio-dot"></span>
-                <span class="font-bold">Standard</span></div>
-              <span class="font-display font-extrabold">5 000 <span class="text-xs font-sans text-muted">FCFA</span></span>
+              <span class="font-bold flex items-center gap-2">🎫 Standard</span>
+              <span class="flex items-center gap-3"><span class="font-display font-extrabold">5 000 <span class="text-xs font-sans text-muted">FCFA</span></span><span class="radio-dot"></span></span>
             </div>
             <div class="tkt-option" data-home-cat="vip" style="padding:12px 16px">
-              <div class="flex items-center gap-3"><span class="radio-dot"></span>
-                <span class="font-bold">👑 VIP</span></div>
-              <span class="font-display font-extrabold">10 000 <span class="text-xs font-sans text-muted">FCFA</span></span>
+              <span class="font-bold flex items-center gap-2">👑 VIP</span>
+              <span class="flex items-center gap-3"><span class="font-display font-extrabold">10 000 <span class="text-xs font-sans text-muted">FCFA</span></span><span class="radio-dot"></span></span>
             </div>
           </div>
 
@@ -194,16 +194,17 @@
       const D = window.CODEMEET, CM = window.CM;
       const featured = D.events[0];
 
-      // hero benefits (inline row with dividers, exact mockup labels)
+      // hero benefits (icon left + 2-line label, dividers — exact mockup)
       const benefits = [
-        { ic: CM.icon.code, t: 'Rencontres tech' },
-        { ic: CM.icon.users, t: 'Networking & opportunités' },
-        { ic: CM.icon.music, t: 'Musique & ambiance' },
-        { ic: CM.icon.rocket, t: 'Projets & collaborations' },
+        { ic: CM.icon.code, t: ['Rencontres', 'tech'] },
+        { ic: CM.icon.users, t: ['Networking', '& opportunités'] },
+        { ic: CM.icon.music, t: ['Musique', '& ambiance'] },
+        { ic: CM.icon.rocket, t: ['Projets', '& collaborations'] },
       ];
       document.getElementById('heroBenefits').innerHTML = benefits.map(function (b, i) {
-        return (i ? '<span class="divider-v" style="height:28px"></span>' : '') +
-          '<div class="flex items-center gap-2"><span class="text-forest">' + b.ic + '</span><span class="font-semibold text-sm">' + b.t + '</span></div>';
+        return (i ? '<span class="divider-v" style="height:34px"></span>' : '') +
+          '<div class="flex items-center gap-2"><span class="text-forest">' + b.ic + '</span>' +
+          '<span class="font-semibold text-sm leading-[1.2]">' + b.t[0] + '<br>' + b.t[1] + '</span></div>';
       }).join('');
 
       // ticket panel
@@ -235,22 +236,42 @@
         { ic: CM.icon.rocket, t: 'Évoluer', d: 'Échange, inspiration et nouvelles idées pour ta carrière et tes projets.' },
       ];
       document.getElementById('whyGrid').innerHTML = why.map(function (w, i) {
-        return '<div class="reveal d' + (i + 1) + ' rounded-3xl p-6" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)">' +
-          '<span class="w-12 h-12 rounded-2xl flex items-center justify-center text-forest mb-4" style="background:var(--primary-lime)">' + w.ic + '</span>' +
-          '<h3 class="text-xl font-display font-extrabold mb-2">' + w.t + '</h3>' +
-          '<p class="text-sm" style="color:rgba(255,255,255,.75)">' + w.d + '</p></div>';
+        return '<div class="reveal d' + (i + 1) + ' rounded-3xl p-6 bg-white text-center" style="box-shadow:var(--shadow-soft)">' +
+          '<span class="w-14 h-14 rounded-2xl flex items-center justify-center text-forest mb-4 mx-auto" style="background:var(--primary-lime)">' + w.ic + '</span>' +
+          '<h3 class="text-xl font-display font-extrabold mb-2 text-forest">' + w.t + '</h3>' +
+          '<p class="text-sm text-muted">' + w.d + '</p></div>';
       }).join('');
 
-      // gallery photo tiles (placeholders styled as photos; 4th has play button)
+      // gallery tiles — placeholder "event photo" scenes (silhouettes + stage lights).
+      // NOTE: replace with real photography in assets/events/ when available.
+      function ambianceScene(variant) {
+        var rays = '';
+        for (var k = 0; k < 5; k++) {
+          var x = 40 + k * 70;
+          rays += '<polygon points="' + x + ',0 ' + (x - 30) + ',250 ' + (x + 60) + ',250" fill="#C4FF00" opacity="0.10"/>';
+        }
+        var crowd = '';
+        for (var j = 0; j < 9; j++) {
+          var cx = 20 + j * 40 + (j % 2 ? 8 : 0), cy = 215 + (j % 3) * 6;
+          crowd += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#02160E"/>' +
+                   '<rect x="' + (cx - 20) + '" y="' + (cy + 10) + '" width="40" height="40" rx="14" fill="#02160E"/>';
+        }
+        var center = variant === 'dj'
+          ? '<rect x="160" y="96" width="80" height="54" rx="8" fill="#02160E"/><path d="M178 108l-12 15 12 15M222 108l12 15-12 15M208 104l-14 38" fill="none" stroke="#C4FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '';
+        return '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">' +
+          '<defs><linearGradient id="amb' + variant + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E7A4F"/><stop offset="1" stop-color="#03130C"/></linearGradient></defs>' +
+          '<rect width="400" height="250" fill="url(#amb' + variant + ')"/>' + rays + center + crowd + '</svg>';
+      }
       const galleryTiles = [
-        ['#0C6B45', '#06452E', 'Networking', false], ['#073d2a', '#0E7A4F', 'DJ set', false],
-        ['#06452E', '#118A58', 'Communauté', false], ['#0A5A3C', '#042016', 'After', true]
+        ['Networking', 'net', false], ['DJ set', 'dj', false],
+        ['Communauté', 'com', false], ['After party', 'aft', true]
       ];
       document.getElementById('gallery').innerHTML = galleryTiles.map(function (g, i) {
-        return '<div class="photo-tile reveal d' + (i + 1) + '" style="aspect-ratio:4/3;background:linear-gradient(135deg,' + g[0] + ',' + g[1] + ');display:flex;align-items:flex-end;padding:14px">' +
-          '<span style="position:absolute;top:12px;right:12px;color:#C4FF00;opacity:.25">' + CM.icon.code + '</span>' +
-          (g[3] ? '<button class="play-btn" aria-label="Lire la vidéo">' + CM.icon.play + '</button>' : '') +
-          '<span class="text-white font-bold text-sm">' + g[2] + '</span></div>';
+        return '<div class="photo-tile reveal d' + (i + 1) + '" style="aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px">' +
+          ambianceScene(g[1]) +
+          (g[2] ? '<button class="play-btn" aria-label="Lire la vidéo">' + CM.icon.play + '</button>' : '') +
+          '<span class="text-white font-bold text-sm" style="position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.6)">' + g[0] + '</span></div>';
       }).join('');
 
       // laptop illustration (flat vector)

@@ -262,6 +262,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--off-white); color: var(--forest-green); display: flex; align-items: center; justify-content: center; transition: all .18s ease; }
 .edition-card.active .edition-arrow, .edition-card:hover .edition-arrow { background: var(--forest-green); color: var(--primary-lime); }
 
+/* ---------- Hero wrapper + decorative organic blobs ---------- */
+.hero-wrap { position: relative; overflow: hidden; padding-bottom: 8px; }
+.deco-blob { position: absolute; z-index: 0; pointer-events: none; opacity: .55;
+  background: radial-gradient(circle at 50% 50%, var(--light-lime), rgba(232,255,184,0)); }
+.deco-blob-1 { width: 420px; height: 420px; top: -120px; left: -160px; border-radius: 46% 54% 48% 52% / 52% 44% 56% 48%; }
+.deco-blob-2 { width: 320px; height: 320px; bottom: -120px; left: 34%; border-radius: 50% 50% 52% 48% / 48% 52% 48% 52%; opacity: .4; }
+
 /* ---------- Hero illustration organic blob ---------- */
 .hero-art { position: relative; }
 .hero-art .blob {
